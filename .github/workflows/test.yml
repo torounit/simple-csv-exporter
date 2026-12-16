@@ -23,13 +23,16 @@ jobs:
         steps:
             - uses: actions/checkout@v7
 
+            - name: Setup pnpm
+              uses: pnpm/action-setup@v6
+
             - name: Setup Node.js
               uses: actions/setup-node@v7
               with:
                   node-version-file: .node-version
-                  cache: npm
+                  cache: pnpm
 
-            # Blocks malicious npm packages: npm and npx run through Aikido Safe Chain from here on.
+            # Blocks malicious npm packages: npm, npx and pnpm run through Aikido Safe Chain from here on.
             - name: Install Aikido Safe Chain
               run: |
                   curl -fsSL https://github.com/AikidoSec/safe-chain/releases/download/1.5.27/install-safe-chain.sh -o /tmp/install-safe-chain.sh
@@ -43,7 +46,7 @@ jobs:
                   php-version: ${{ matrix.php }}
 
             - name: Install Node dependencies
-              run: npm ci
+              run: pnpm install --frozen-lockfile
 
             - name: Install Composer dependencies
               run: composer install --no-progress --no-interaction
@@ -51,10 +54,10 @@ jobs:
             - name: Start WordPress
               run: |
                   chmod -R 767 ./ # TODO: Possibly integrate in wp-env
-                  npm run wp-env start
+                  pnpm run wp-env start
               env:
                   WP_ENV_PHP_VERSION: ${{ matrix.php }}
                   WP_ENV_CORE: WordPress/WordPress#${{ matrix.wp }}
 
             - name: Run PHPUnit
-              run: npm run test-unit-php
+              run: pnpm run test-unit-php
