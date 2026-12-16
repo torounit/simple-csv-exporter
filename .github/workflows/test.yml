@@ -17,7 +17,7 @@ jobs:
             matrix:
                 include:
                     - php: '8.2'
-                      wp: '7.1'
+                      wp: '7.2'
                     - php: '8.2'
                       wp: '6.8'
         steps:
