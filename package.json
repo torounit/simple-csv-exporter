@@ -15,6 +15,7 @@
         "type": "git",
         "url": "https://github.com/team-hamworks/simple-csv-exporter.git"
     },
+    "packageManager": "pnpm@12.29.0",
     "devDependencies": {
         "@wordpress/env": "^12.0.0",
         "husky": "^9.1.7",
@@ -22,7 +23,7 @@
     },
     "lint-staged": {
         "*.php": [
-            "npm run lint-php"
+            "pnpm run lint-php"
         ]
     }
 }
